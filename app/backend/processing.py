@@ -7,6 +7,7 @@ import xarray as xr
 import numpy as np
 import pandas as pd
 import regionmask # type: ignore
+from shapely.ops import unary_union
 import zipfile
 import logging
 from typing import Optional
@@ -181,7 +182,7 @@ def _process_subregions(country_name: str, variable: str, method: str, country_g
 def _process_whole_country(country_name: str, variable: str, method: str, country_gdf: gpd.GeoDataFrame, ds: xr.Dataset, download_dir: str) -> str:
     """Process data for whole country."""
     # Apply the mask to the dataset
-    country_shape = country_gdf.geometry.values[0]
+    country_shape = unary_union(country_gdf.geometry.values)
     country_mask = regionmask.Regions([country_shape])
 
     # Apply mask to the data
